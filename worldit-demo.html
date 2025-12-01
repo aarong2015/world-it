@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Worldit – Shopping + Control Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: #f5f6fa;
+      color: #111;
+    }
+
+    /* ===== SHOP: HEADER ===== */
+    header {
+      background: #131921;
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: #ff9900;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      min-width: 220px;
+      gap: 0;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      outline: none;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .search-bar button {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      font-weight: 600;
+      background: #febd69;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .header-right div {
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .header-link {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      background: #ff9900;
+      color: #000;
+      border-radius: 50%;
+      font-size: 11px;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* ===== SHOP: CATEGORY BAR ===== */
+    .sub-header {
+      background: #232f3e;
+      color: #fff;
+      padding: 8px 18px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-header span {
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .sub-header span:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== SHOP: HERO ===== */
+    .hero {
+      background: linear-gradient(120deg, #232f3e, #131921);
+      color: #fff;
+      padding: 26px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      max-width: 420px;
+    }
+
+    .hero-text h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .hero-text p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .hero-btn {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: #febd69;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    /* ===== SHOP: LAYOUT ===== */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+      gap: 18px;
+      padding: 16px 18px 30px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-image {
+      background: #e7e9ec;
+      border-radius: 8px;
+      text-align: center;
+      padding: 26px 8px;
+      font-size: 12px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 36px;
+    }
+
+    .product-category {
+      font-size: 12px;
+      color: #555;
+    }
+
+    .product-rating {
+      font-size: 12px;
+      color: #b12704;
+    }
+
+    .product-price {
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .offer-label-small {
+      font-size: 11px;
+      color: #b12704;
+    }
+
+    .product-card button {
+      margin-top: 6px;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      background: #ffd814;
+    }
+
+    .cart-panel {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 80vh;
+      position: sticky;
+      top: 12px;
+    }
+
+    .cart-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .cart-items {
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      padding: 8px 0;
+      overflow-y: auto;
+      max-height: 50vh;
+      font-size: 13px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .cart-item-name {
+      flex: 1;
+    }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cart-item-qty button {
+      border: none;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #eee;
+      font-size: 11px;
+    }
+
+    .cart-footer {
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cart-total {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .checkout-btn {
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: #ffa41c;
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-panel {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    /* ===== GENERIC MODALS (SHOP) ===== */
+    .modal-backdrop,
+    .checkout-backdrop,
+    .orders-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal,
+    .checkout-modal,
+    .orders-modal {
+      background: #fff;
+      border-radius: 10px;
+      padding: 18px 16px 16px;
+      max-width: 95vw;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal {
+      width: 340px;
+    }
+
+    .checkout-modal {
+      width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .orders-modal {
+      width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .brand-line {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 13px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      background: #ffd814;
+      margin-top: 6px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 7px;
+      border-radius: 6px;
+      border: 1px solid #d5d9d9;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      background: #f0f2f2;
+      margin-top: 6px;
+    }
+
+    .info-text {
+      font-size: 12px;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    .info-text.demo-otp {
+      font-size: 11px;
+      color: #b12704;
+      margin-top: 4px;
+    }
+
+    .error-text {
+      font-size: 12px;
+      color: #b12704;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    .success-text {
+      font-size: 13px;
+      color: #007600;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    #otpSection {
+      display: none;
+      margin-top: 10px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+
+    /* CHECKOUT MODAL SPECIFIC */
+    .checkout-summary {
+      font-size: 13px;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .checkout-summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .payment-options {
+      font-size: 13px;
+    }
+
+    .payment-options label {
+      display: block;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    .gpay-note {
+      font-size: 12px;
+      color: #b12704;
+      margin-top: 4px;
+    }
+
+    /* RECEIPT SECTION */
+    .receipt-wrapper {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      padding: 16px;
+    }
+
+    .receipt-card {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      padding: 16px;
+      font-size: 13px;
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .receipt-logo {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .receipt-logo span {
+      color: #ff9900;
+    }
+
+    .receipt-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .receipt-section-title {
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+
+    .receipt-table th,
+    .receipt-table td {
+      border: 1px solid #ddd;
+      padding: 4px 6px;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    .receipt-table th {
+      background: #f3f3f3;
+    }
+
+    .receipt-total {
+      text-align: right;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    .receipt-note {
+      font-size: 11px;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    .print-btn {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      background: #d5dbdb;
+    }
+
+    .order-item-row {
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .order-item-main {
+      flex: 1;
+    }
+
+    .order-item-actions button {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #d5d9d9;
+      cursor: pointer;
+      font-size: 12px;
+      background: #f0f2f2;
+    }
+
+    .admin-small {
+      font-size: 11px;
+      color: #555;
+    }
+
+    @media print {
+      header,
+      .sub-header,
+      .hero,
+      .layout > main,
+      .cart-panel,
+      .modal-backdrop,
+      .checkout-backdrop,
+      .orders-backdrop,
+      .admin-overlay {
+        display: none !important;
+      }
+
+      .receipt-wrapper {
+        margin-top: 0;
+      }
+    }
+
+    /* ===== CONTROL PANEL OVERLAY ===== */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      z-index: 2000;
+      padding: 16px 8px;
+      overflow: auto;
+    }
+
+    .admin-container {
+      background: #f5f6fa;
+      border-radius: 10px;
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 10px 10px 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .admin-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .admin-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .admin-logo {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .admin-logo span {
+      color: #ff9900;
+    }
+
+    .admin-subtitle {
+      font-size: 11px;
+      color: #555;
+    }
+
+    .admin-close-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      background: #ffbfbf;
+      font-weight: 600;
+    }
+
+    .admin-top-search {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .admin-top-search input {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 12px;
+    }
+
+    .admin-top-search button {
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      background: #febd69;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 1.2fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-sub {
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .products-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .sort-select {
+      padding: 4px 6px;
+      font-size: 12px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    .offer-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .offer-controls input {
+      width: 48px;
+      padding: 3px 4px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 11px;
+    }
+
+    .offer-controls button {
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+      background: #ffd814;
+      font-weight: 600;
+    }
+
+    .products-table-wrapper {
+      max-height: 60vh;
+      overflow: auto;
+      border: 1px solid #eee;
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 4px 6px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #fafafa;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    td input {
+      width: 100%;
+      padding: 3px;
+      border-radius: 3px;
+      border: 1px solid #ccc;
+      font-size: 11px;
+    }
+
+    td img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #eee;
+    }
+
+    .btn-small {
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid #d5d9d9;
+      background: #f4f4f4;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .offer-badge {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 10px;
+      font-size: 10px;
+      background: #ffe08a;
+      margin-top: 2px;
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .offer-drop-zone {
+      min-height: 80px;
+      border: 1px dashed #ff9900;
+      border-radius: 6px;
+      padding: 6px;
+      font-size: 11px;
+      background: #fffaf0;
+    }
+
+    .offer-drop-zone.hover {
+      background: #ffe9bf;
+    }
+
+    .offer-item {
+      font-size: 11px;
+      padding: 2px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .log-list {
+      max-height: 150px;
+      overflow: auto;
+      font-size: 11px;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 4px 6px;
+      background: #fafafa;
+    }
+
+    .log-item {
+      margin-bottom: 3px;
+    }
+
+    .log-time {
+      color: #777;
+      font-size: 10px;
+    }
+
+    @media (max-width: 880px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== SHOP HEADER ===== -->
+  <header>
+    <div class="logo" onclick="scrollToProducts()">World<span>it</span></div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search products on Worldit..."
+      />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div class="header-right">
+      <div id="signinArea" onclick="onSigninClick()">
+        <div id="signinLine1">Hello, sign in</div>
+        <div id="signinLine2">Account &amp; Lists</div>
+      </div>
+      <div class="header-link" onclick="openOrdersModal()">Orders</div>
+      <div class="header-link" onclick="openAdminOverlay()">Control Panel</div>
+      <div class="cart-icon" onclick="scrollToCart()">
+        🛒 Cart
+        <div class="cart-count" id="cartCount">0</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CATEGORY BAR ===== -->
+  <div class="sub-header">
+    <span data-cat="all">All</span>
+    <span data-cat="Computers">Computers</span>
+    <span data-cat="Electronics">Electronics</span>
+    <span data-cat="Books">Books</span>
+    <span data-cat="Fashion">Fashion</span>
+    <span data-cat="Home & Kitchen">Home &amp; Kitchen</span>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Worldit – Shop the world from your home</h1>
+      <p>
+        Online shopping experience inspired by Amazon. Browse products, add to cart,
+        sign in with OTP and generate a checkout bill with Cash or GPay / UPI options.
+      </p>
+      <button class="hero-btn" onclick="scrollToProducts()">Start shopping</button>
+      <div class="hero-tag">
+        Sign in to <strong>Worldit</strong> with OTP. Payments are collected by the seller
+        in cash or through your own UPI app.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHOP MAIN LAYOUT ===== -->
+  <div class="layout">
+    <main>
+      <div class="products" id="productsContainer"></div>
+    </main>
+
+    <aside class="cart-panel" id="cartPanel">
+      <div class="cart-title">Your Worldit Cart</div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total" id="cartTotal">Total: ₹0</div>
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== RECEIPT AREA ===== -->
+  <div class="receipt-wrapper" id="receiptWrapper" style="display:none;">
+    <div class="receipt-card" id="receiptCard"></div>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="backdropClick(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">Sign in</div>
+        <div class="modal-close" onclick="closeLoginModal()">&times;</div>
+      </div>
+
+      <div class="brand-line">
+        Sign in to <strong>Worldit</strong> using a one-time password (OTP) on this device.
+      </div>
+
+      <div id="step1">
+        <div class="form-group">
+          <label for="userName">Your name</label>
+          <input id="userName" type="text" placeholder="e.g. Aarav" />
+        </div>
+
+        <div class="form-group">
+          <label for="contactInput">Mobile number or email</label>
+          <input
+            id="contactInput"
+            type="text"
+            placeholder="Enter mobile or email"
+          />
+        </div>
+
+        <button class="btn-primary" onclick="sendOtp()">Send OTP</button>
+
+        <div class="info-text">
+          Worldit will generate a one-time password for sign in on this browser.
+        </div>
+        <div id="errorStep1" class="error-text"></div>
+      </div>
+
+      <div id="otpSection">
+        <div class="form-group">
+          <label for="otpInput">Enter OTP</label>
+          <input id="otpInput" type="text" maxlength="6" placeholder="6-digit OTP" />
+        </div>
+
+        <button class="btn-primary" onclick="verifyOtp()">Verify OTP</button>
+        <button class="btn-secondary" onclick="resendOtp()">Resend OTP</button>
+
+        <div id="otpInfo" class="info-text"></div>
+        <div id="demoOtpInfo" class="info-text demo-otp"></div>
+        <div id="otpError" class="error-text"></div>
+        <div id="otpSuccess" class="success-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="checkout-backdrop" id="checkoutBackdrop" onclick="checkoutBackdropClick(event)">
+    <div class="checkout-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">Checkout - Worldit</div>
+        <div class="modal-close" onclick="closeCheckoutModal()">&times;</div>
+      </div>
+
+      <div class="brand-line">
+        Review your order, choose payment option, and generate a bill for your records.
+      </div>
+
+      <div class="receipt-title" style="font-size:14px; margin-bottom:6px;">
+        Order summary
+      </div>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+
+      <div class="form-group">
+        <label for="checkoutName">Customer name</label>
+        <input id="checkoutName" type="text" placeholder="Your full name" />
+      </div>
+
+      <div class="form-group">
+        <label for="checkoutPhone">Phone number</label>
+        <input id="checkoutPhone" type="text" placeholder="10-digit mobile" />
+      </div>
+
+      <div class="form-group">
+        <label for="checkoutAddress">Delivery address</label>
+        <textarea
+          id="checkoutAddress"
+          placeholder="House / Street / City / Pincode"
+        ></textarea>
+      </div>
+
+      <div class="form-group payment-options">
+        <label>Payment method</label>
+        <label>
+          <input type="radio" name="paymentMethod" value="cash" checked />
+          Cash on Delivery
+        </label>
+        <label>
+          <input type="radio" name="paymentMethod" value="gpay" />
+          GPay / UPI
+        </label>
+        <div class="gpay-note" id="gpayNote" style="display:none;">
+          Suggested UPI ID for this order: <strong>9876543210@upi</strong><br />
+          This website does not start the payment. Please pay using your own UPI app.
+        </div>
+      </div>
+
+      <div class="error-text" id="checkoutError"></div>
+
+      <button class="btn-primary" onclick="generateBill()">Generate Bill / Receipt</button>
+
+      <div class="info-text">
+        This site does not directly take online payments. Pay the seller using cash or your UPI app.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ORDERS MODAL ===== -->
+  <div class="orders-backdrop" id="ordersBackdrop" onclick="ordersBackdropClick(event)">
+    <div class="orders-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">Your Orders - Worldit</div>
+        <div class="modal-close" onclick="closeOrdersModal()">&times;</div>
+      </div>
+      <div class="brand-line">
+        View previously generated bills on this browser.
+      </div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <!-- ===== CONTROL PANEL OVERLAY ===== -->
+  <div class="admin-overlay" id="adminOverlay">
+    <div class="admin-container">
+      <div class="admin-header-bar">
+        <div class="admin-header-left">
+          <div class="admin-logo">World<span>it</span> Control Panel</div>
+          <div class="admin-subtitle">
+            Central control – products, offers, pricing, logs (admin user: aarav)
+          </div>
+          <div class="admin-top-search">
+            <input
+              id="adminGlobalSearchInput"
+              type="text"
+              placeholder="Search products by name / ID in control panel..."
+            />
+            <button onclick="onAdminGlobalSearch()">Search</button>
+          </div>
+        </div>
+        <button class="admin-close-btn" onclick="closeAdminOverlay()">Close</button>
+      </div>
+
+      <div class="admin-layout">
+        <!-- LEFT: PRODUCT MANAGEMENT -->
+        <section>
+          <div class="panel">
+            <div class="panel-title">
+              <span>Product Management</span>
+              <span style="font-size:11px; font-weight:400;">Total products:
+                <span id="adminProductCount">0</span></span>
+            </div>
+            <div class="panel-sub">
+              Edit price, discount, ratings, reviews, image. Drag rows into Offer Zone or apply offers to selected.
+            </div>
+
+            <div class="products-header-row">
+              <div>
+                <label for="adminSortSelect">Sort by:</label>
+                <select id="adminSortSelect" class="sort-select" onchange="applyAdminFilters()">
+                  <option value="latest">Latest</option>
+                  <option value="priceLow">Price: Low to High</option>
+                  <option value="priceHigh">Price: High to Low</option>
+                </select>
+              </div>
+              <div class="offer-controls">
+                <span>Offer % for selected:</span>
+                <input id="adminBulkOfferInput" type="number" min="0" max="90" value="10" />
+                <button onclick="applyAdminOfferToSelected()">Apply</button>
+              </div>
+            </div>
+
+            <div class="products-table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="adminSelectAllBox" onclick="adminToggleSelectAll(this)" /></th>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Cat</th>
+                    <th>Price</th>
+                    <th>Disc%</th>
+                    <th>Final</th>
+                    <th>Rating</th>
+                    <th>Reviews</th>
+                    <th>Img</th>
+                    <th>Save</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: OFFERS + LOGS -->
+        <aside class="side-panel">
+          <!-- OFFER ZONE -->
+          <div class="panel">
+            <div class="panel-title">
+              <span>Offer Zone</span>
+            </div>
+            <div class="panel-sub">
+              Drag products here or use bulk offer. Products here have discount &quot;On Offer&quot;.
+            </div>
+            <div
+              id="adminOfferDropZone"
+              class="offer-drop-zone"
+              ondragover="onAdminOfferDragOver(event)"
+              ondragleave="onAdminOfferDragLeave(event)"
+              ondrop="onAdminOfferDrop(event)"
+            >
+              <div id="adminOfferZoneText" style="margin-bottom:4px;">
+                Drop products here to mark them as offer items.
+              </div>
+              <div id="adminOfferList"></div>
+            </div>
+          </div>
+
+          <!-- SEARCH LOG -->
+          <div class="panel">
+            <div class="panel-title">
+              <span>Search Log</span>
+            </div>
+            <div class="panel-sub">
+              All search terms used in this control panel are stored here.
+            </div>
+            <div id="adminSearchLog" class="log-list"></div>
+          </div>
+
+          <!-- ACTIVITY LOG -->
+          <div class="panel">
+            <div class="panel-title">
+              <span>Activity Log</span>
+            </div>
+            <div class="panel-sub">
+              Shows recent edits (price / discount / rating / reviews).
+            </div>
+            <div id="adminActivityLog" class="log-list"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== DATA KEYS =====
+    const PRODUCTS_STORAGE_KEY = "worlditProductsV1";
+    const ORDERS_STORAGE_KEY = "worlditOrders";
+    const USER_STORAGE_KEY = "worlditUser";
+    const ADMIN_SEARCH_LOG_KEY = "worlditAdminSearchLog";
+    const ADMIN_ACTIVITY_LOG_KEY = "worlditAdminActivityLog";
+
+    // ===== PRODUCTS DATA =====
+    let products = [];
+    let shopCurrentCategory = "all";
+    let shopSearchText = "";
+
+    function randomRating() {
+      const r = 3.5 + Math.random() * 1.5;
+      return Math.round(r * 10) / 10;
+    }
+
+    function randomReviews() {
+      return Math.floor(20 + Math.random() * 2500);
+    }
+
+    function buildDefaultProducts() {
+      const templates = [
+        // COMPUTERS
+        { baseName: "Worldit Laptop Pro", category: "Computers", basePrice: 45000, count: 80 },
+        { baseName: "Worldit Gaming Laptop", category: "Computers", basePrice: 65000, count: 80 },
+        { baseName: "Worldit Desktop PC", category: "Computers", basePrice: 35000, count: 80 },
+        { baseName: "Worldit All-in-One PC", category: "Computers", basePrice: 52000, count: 80 },
+        { baseName: "Worldit Office PC Bundle", category: "Computers", basePrice: 40000, count: 60 },
+
+        // ELECTRONICS
+        { baseName: "Worldit 24-inch Monitor", category: "Electronics", basePrice: 8999, count: 60 },
+        { baseName: "Worldit 27-inch Monitor", category: "Electronics", basePrice: 12999, count: 60 },
+        { baseName: "Worldit Mechanical Keyboard", category: "Electronics", basePrice: 2499, count: 50 },
+        { baseName: "Worldit Gaming Mouse", category: "Electronics", basePrice: 1499, count: 50 },
+        { baseName: "Worldit Wireless Mouse", category: "Electronics", basePrice: 799, count: 50 },
+        { baseName: "Worldit External SSD", category: "Electronics", basePrice: 5499, count: 50 },
+        { baseName: "Worldit WiFi Router", category: "Electronics", basePrice: 2299, count: 50 },
+
+        // FASHION
+        { baseName: "Worldit Men's T-Shirt", category: "Fashion", basePrice: 499, count: 60 },
+        { baseName: "Worldit Men's Shirt", category: "Fashion", basePrice: 899, count: 60 },
+        { baseName: "Worldit Women's Kurti", category: "Fashion", basePrice: 1099, count: 60 },
+        { baseName: "Worldit Women's Frock", category: "Fashion", basePrice: 1299, count: 50 },
+        { baseName: "Worldit Kids Dress", category: "Fashion", basePrice: 799, count: 50 },
+        { baseName: "Worldit Laptop Backpack", category: "Fashion", basePrice: 1299, count: 50 },
+
+        // BOOKS
+        { baseName: "Worldit Programming Guide", category: "Books", basePrice: 599, count: 60 },
+        { baseName: "Worldit Computer Basics Book", category: "Books", basePrice: 399, count: 60 },
+        { baseName: "Worldit Networking Handbook", category: "Books", basePrice: 649, count: 40 },
+
+        // HOME & KITCHEN
+        { baseName: "Worldit Office Chair", category: "Home & Kitchen", basePrice: 4999, count: 50 },
+        { baseName: "Worldit Study Table", category: "Home & Kitchen", basePrice: 6999, count: 50 },
+        { baseName: "Worldit Desk Lamp", category: "Home & Kitchen", basePrice: 1299, count: 40 },
+
+        // SOFTWARE
+        { baseName: "Worldit Antivirus Suite", category: "Computers", basePrice: 1999, count: 40 },
+        { baseName: "Worldit Backup Software", category: "Computers", basePrice: 2499, count: 40 },
+      ];
+
+      const result = [];
+      let idCounter = 1;
+      let baseTime = Date.now() - 1000 * 60 * 60 * 24; // yesterday
+
+      templates.forEach((tpl) => {
+        for (let i = 1; i <= tpl.count; i++) {
+          const priceVariation = (i % 10) * 250;
+          result.push({
+            id: idCounter++,
+            name: `${tpl.baseName} ${i}`,
+            price: tpl.basePrice + priceVariation,
+            category: tpl.category,
+            rating: randomRating(),
+            reviews: randomReviews(),
+            discount: 0,
+            image: "",
+            createdAt: baseTime + idCounter * 1000,
+            onOffer: false,
+          });
+        }
+      });
+      return result;
+    }
+
+    function loadProducts() {
+      const stored = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (stored) {
+        try {
+          products = JSON.parse(stored);
+          return;
+        } catch (e) {
+          products = buildDefaultProducts();
+        }
+      } else {
+        products = buildDefaultProducts();
+      }
+      saveProducts();
+    }
+
+    function saveProducts() {
+      localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+    }
+
+    // ===== SHOP: DOM REFS =====
+    const productsContainer = document.getElementById("productsContainer");
+    const cartItemsContainer = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const cartCountEl = document.getElementById("cartCount");
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const categoryButtons = document.querySelectorAll(".sub-header span");
+
+    const cart = {};
+
+    function finalPrice(p) {
+      const d = Number(p.discount) || 0;
+      return Math.round(p.price * (1 - d / 100));
+    }
+
+    function renderShopProducts(list) {
+      productsContainer.innerHTML = "";
+      list.forEach((product) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const fp = finalPrice(product);
+        const hasDiscount = (Number(product.discount) || 0) > 0;
+
+        card.innerHTML = `
+          <div class="product-image">${
+            product.image
+              ? `<img src="${product.image}" alt="${product.name}" style="max-width:100%; max-height:80px; border-radius:6px;" />`
+              : "Product image"
+          }</div>
+          <div class="product-name">${product.name}</div>
+          <div class="product-category">${product.category}</div>
+          <div class="product-rating">⭐ ${product.rating} (${product.reviews.toLocaleString(
+          "en-IN"
+        )} reviews)</div>
+          <div class="product-price">
+            ${hasDiscount
+              ? `<span style="text-decoration:line-through; font-size:12px; color:#555; margin-right:4px;">₹${product.price.toLocaleString(
+                  "en-IN"
+                )}</span>
+                 <span>₹${fp.toLocaleString("en-IN")}</span>`
+              : `₹${product.price.toLocaleString("en-IN")}`}
+          </div>
+          ${
+            hasDiscount
+              ? `<div class="offer-label-small">Offer: ${product.discount}% off</div>`
+              : ""
+          }
+        `;
+
+        const btn = document.createElement("button");
+        btn.textContent = "Add to cart";
+        btn.onclick = () => addToCart(product.id);
+        card.appendChild(btn);
+
+        productsContainer.appendChild(card);
+      });
+    }
+
+    function applyShopFilters() {
+      const text = shopSearchText.toLowerCase();
+      let list = products;
+
+      if (shopCurrentCategory !== "all") {
+        list = list.filter((p) => p.category === shopCurrentCategory);
+      }
+      if (text) {
+        list = list.filter((p) => p.name.toLowerCase().includes(text));
+      }
+
+      renderShopProducts(list);
+    }
+
+    searchBtn.addEventListener("click", () => {
+      shopSearchText = searchInput.value.trim();
+      applyShopFilters();
+    });
+
+    searchInput.addEventListener("input", () => {
+      shopSearchText = searchInput.value.trim();
+      applyShopFilters();
+    });
+
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        shopCurrentCategory = btn.dataset.cat;
+        applyShopFilters();
+      });
+    });
+
+    function addToCart(productId) {
+      if (!cart[productId]) cart[productId] = 0;
+      cart[productId]++;
+      renderCart();
+    }
+
+    function changeQty(productId, delta) {
+      if (!cart[productId]) return;
+      cart[productId] += delta;
+      if (cart[productId] <= 0) {
+        delete cart[productId];
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = "";
+      const ids = Object.keys(cart);
+      let total = 0;
+      let count = 0;
+
+      if (ids.length === 0) {
+        cartItemsContainer.textContent = "Your cart is empty.";
+        cartTotalEl.textContent = "Total: ₹0";
+        cartCountEl.textContent = "0";
+        return;
+      }
+
+      ids.forEach((id) => {
+        const product = products.find((p) => p.id === Number(id));
+        const qty = cart[id];
+        const lineTotal = finalPrice(product) * qty;
+        total += lineTotal;
+        count += qty;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        row.innerHTML = `
+          <div class="cart-item-name">${product.name}</div>
+          <div class="cart-item-qty">
+            <button onclick="changeQty(${product.id}, -1)">-</button>
+            <span>${qty}</span>
+            <button onclick="changeQty(${product.id}, 1)">+</button>
+          </div>
+          <div>₹${lineTotal.toLocaleString("en-IN")}</div>
+        `;
+
+        cartItemsContainer.appendChild(row);
+      });
+
+      cartTotalEl.textContent = "Total: ₹" + total.toLocaleString("en-IN");
+      cartCountEl.textContent = count;
+    }
+
+    function checkout() {
+      if (Object.keys(cart).length === 0) {
+        alert("Your Worldit cart is empty!");
+        return;
+      }
+      openCheckoutModal();
+    }
+
+    function scrollToProducts() {
+      productsContainer.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToCart() {
+      document.getElementById("cartPanel").scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+
+    window.changeQty = changeQty;
+    window.checkout = checkout;
+    window.scrollToCart = scrollToCart;
+
+    // ===== LOGIN + OTP =====
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const userNameInput = document.getElementById("userName");
+    const contactInput = document.getElementById("contactInput");
+    const errorStep1 = document.getElementById("errorStep1");
+    const otpSection = document.getElementById("otpSection");
+    const otpInput = document.getElementById("otpInput");
+    const otpInfo = document.getElementById("otpInfo");
+    const demoOtpInfo = document.getElementById("demoOtpInfo");
+    const otpError = document.getElementById("otpError");
+    const otpSuccess = document.getElementById("otpSuccess");
+    const signinLine1 = document.getElementById("signinLine1");
+    const signinLine2 = document.getElementById("signinLine2");
+
+    let currentOtp = null;
+    let loggedInUser = null;
+
+    function openLoginModal() {
+      errorStep1.textContent = "";
+      otpError.textContent = "";
+      otpSuccess.textContent = "";
+      otpInfo.textContent = "";
+      demoOtpInfo.textContent = "";
+      otpInput.value = "";
+      otpSection.style.display = "none";
+
+      modalBackdrop.style.display = "flex";
+    }
+
+    function closeLoginModal() {
+      modalBackdrop.style.display = "none";
+    }
+
+    function backdropClick(e) {
+      if (e.target === modalBackdrop) {
+        closeLoginModal();
+      }
+    }
+
+    function onSigninClick() {
+      if (loggedInUser) {
+        const ok = confirm(
+          `You are signed in as ${loggedInUser.name}. Do you want to log out?`
+        );
+        if (ok) {
+          loggedInUser = null;
+          localStorage.removeItem(USER_STORAGE_KEY);
+          updateSigninUi();
+        }
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function generateRandomOtp() {
+      return Math.floor(100000 + Math.random() * 900000).toString();
+    }
+
+    function sendOtp() {
+      const name = userNameInput.value.trim();
+      const contact = contactInput.value.trim();
+
+      errorStep1.textContent = "";
+      otpError.textContent = "";
+      otpSuccess.textContent = "";
+      otpInfo.textContent = "";
+      demoOtpInfo.textContent = "";
+      otpInput.value = "";
+
+      if (!name) {
+        errorStep1.textContent = "Please enter your name.";
+        return;
+      }
+      if (!contact) {
+        errorStep1.textContent = "Please enter mobile number or email.";
+        return;
+      }
+
+      currentOtp = generateRandomOtp();
+
+      otpSection.style.display = "block";
+      otpInfo.textContent = `OTP generated for ${contact} on this device.`;
+      demoOtpInfo.textContent = `OTP: ${currentOtp}`;
+    }
+
+    function verifyOtp() {
+      const entered = otpInput.value.trim();
+      otpError.textContent = "";
+      otpSuccess.textContent = "";
+
+      if (!currentOtp) {
+        otpError.textContent = "Please click 'Send OTP' first.";
+        return;
+      }
+      if (!entered) {
+        otpError.textContent = "Please enter the OTP.";
+        return;
+      }
+      if (entered !== currentOtp) {
+        otpError.textContent = "Incorrect OTP. Please try again.";
+        return;
+      }
+
+      const name = userNameInput.value.trim();
+      const contact = contactInput.value.trim();
+      loggedInUser = { name, contact };
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(loggedInUser));
+      updateSigninUi();
+
+      otpSuccess.textContent = "OTP verified. You are now signed in to Worldit.";
+      currentOtp = null;
+
+      setTimeout(() => {
+        closeLoginModal();
+      }, 800);
+    }
+
+    function resendOtp() {
+      if (!contactInput.value.trim()) {
+        errorStep1.textContent = "Enter mobile/email first, then resend OTP.";
+        return;
+      }
+      sendOtp();
+    }
+
+    function updateSigninUi() {
+      if (loggedInUser) {
+        signinLine1.textContent = "Hello, " + loggedInUser.name;
+        signinLine2.textContent = "Logout";
+      } else {
+        signinLine1.textContent = "Hello, sign in";
+        signinLine2.textContent = "Account & Lists";
+      }
+    }
+
+    window.backdropClick = backdropClick;
+    window.closeLoginModal = closeLoginModal;
+    window.onSigninClick = onSigninClick;
+    window.sendOtp = sendOtp;
+    window.verifyOtp = verifyOtp;
+    window.resendOtp = resendOtp;
+
+    // ===== CHECKOUT / ORDERS / RECEIPT =====
+    const checkoutBackdrop = document.getElementById("checkoutBackdrop");
+    const checkoutSummary = document.getElementById("checkoutSummary");
+    const checkoutName = document.getElementById("checkoutName");
+    const checkoutPhone = document.getElementById("checkoutPhone");
+    const checkoutAddress = document.getElementById("checkoutAddress");
+    const checkoutError = document.getElementById("checkoutError");
+    const gpayNote = document.getElementById("gpayNote");
+    const receiptWrapper = document.getElementById("receiptWrapper");
+    const receiptCard = document.getElementById("receiptCard");
+
+    const ordersBackdrop = document.getElementById("ordersBackdrop");
+    const ordersList = document.getElementById("ordersList");
+
+    let orderHistory = [];
+    let adminLoggedIn = false;
+
+    function openCheckoutModal() {
+      checkoutError.textContent = "";
+      checkoutSummary.innerHTML = "";
+      const ids = Object.keys(cart);
+      let total = 0;
+      ids.forEach((id) => {
+        const product = products.find((p) => p.id === Number(id));
+        const qty = cart[id];
+        const lineTotal = finalPrice(product) * qty;
+        total += lineTotal;
+
+        const row = document.createElement("div");
+        row.className = "checkout-summary-item";
+        row.innerHTML = `
+          <span>${product.name} x ${qty}</span>
+          <span>₹${lineTotal.toLocaleString("en-IN")}</span>
+        `;
+        checkoutSummary.appendChild(row);
+      });
+
+      const totalRow = document.createElement("div");
+      totalRow.className = "checkout-summary-item";
+      totalRow.style.fontWeight = "700";
+      totalRow.innerHTML = `
+        <span>Total</span>
+        <span>₹${total.toLocaleString("en-IN")}</span>
+      `;
+      checkoutSummary.appendChild(totalRow);
+
+      if (loggedInUser) {
+        checkoutName.value = loggedInUser.name || "";
+        checkoutPhone.value = "";
+      } else {
+        checkoutName.value = "";
+        checkoutPhone.value = "";
+      }
+      checkoutAddress.value = "";
+
+      document.querySelector('input[name="paymentMethod"][value="cash"]').checked = true;
+      gpayNote.style.display = "none";
+
+      checkoutBackdrop.style.display = "flex";
+
+      document
+        .querySelectorAll('input[name="paymentMethod"]')
+        .forEach((input) => {
+          input.onchange = () => {
+            if (input.value === "gpay") {
+              gpayNote.style.display = "block";
+            } else {
+              gpayNote.style.display = "none";
+            }
+          };
+        });
+    }
+
+    function closeCheckoutModal() {
+      checkoutBackdrop.style.display = "none";
+    }
+
+    function checkoutBackdropClick(e) {
+      if (e.target === checkoutBackdrop) {
+        closeCheckoutModal();
+      }
+    }
+
+    function generateOrderId() {
+      const prefix = "WIT";
+      const random = Math.floor(100000 + Math.random() * 900000);
+      return prefix + random;
+    }
+
+    function generateBill() {
+      checkoutError.textContent = "";
+
+      if (Object.keys(cart).length === 0) {
+        checkoutError.textContent = "Cart is empty. Please add items.";
+        return;
+      }
+
+      const name = checkoutName.value.trim();
+      const phone = checkoutPhone.value.trim();
+      const address = checkoutAddress.value.trim();
+      const paymentInput = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+      );
+      const paymentMethod = paymentInput ? paymentInput.value : "cash";
+
+      if (!name) {
+        checkoutError.textContent = "Please enter customer name.";
+        return;
+      }
+      if (!phone) {
+        checkoutError.textContent = "Please enter phone number.";
+        return;
+      }
+      if (!address) {
+        checkoutError.textContent = "Please enter delivery address.";
+        return;
+      }
+
+      const ids = Object.keys(cart);
+      let total = 0;
+      let itemsHtml = "";
+      const itemsArray = [];
+
+      ids.forEach((id) => {
+        const product = products.find((p) => p.id === Number(id));
+        const qty = cart[id];
+        const lineTotal = finalPrice(product) * qty;
+        total += lineTotal;
+
+        itemsHtml += `
+          <tr>
+            <td>${product.name}</td>
+            <td>${qty}</td>
+            <td>₹${finalPrice(product).toLocaleString("en-IN")}</td>
+            <td>₹${lineTotal.toLocaleString("en-IN")}</td>
+          </tr>
+        `;
+
+        itemsArray.push({
+          id: product.id,
+          name: product.name,
+          qty,
+          price: finalPrice(product),
+          lineTotal,
+        });
+      });
+
+      const orderId = generateOrderId();
+      const date = new Date();
+      const dateStr = date.toLocaleString("en-IN");
+      const paymentText =
+        paymentMethod === "cash" ? "Cash on Delivery" : "GPay / UPI";
+      const paymentStatus =
+        paymentMethod === "cash"
+          ? "Pending – pay cash to delivery person"
+          : "Pending – pay via your UPI app to 9876543210@upi";
+
+      receiptCard.innerHTML = `
+        <div class="receipt-header">
+          <div class="receipt-logo">World<span>it</span></div>
+          <div>
+            <div style="font-size:11px;">Order ID: <strong>${orderId}</strong></div>
+            <div style="font-size:11px;">Date: ${dateStr}</div>
+          </div>
+        </div>
+
+        <div class="receipt-title">Payment Receipt / Invoice</div>
+
+        <div class="receipt-section-title">Customer details</div>
+        <div style="font-size:12px;">
+          <div>Name: <strong>${name}</strong></div>
+          <div>Phone: ${phone}</div>
+          <div>Address: ${address}</div>
+        </div>
+
+        <div class="receipt-section-title">Items</div>
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${itemsHtml}
+          </tbody>
+        </table>
+
+        <div class="receipt-total">
+          Grand Total: ₹${total.toLocaleString("en-IN")}
+        </div>
+
+        <div class="receipt-section-title">Payment</div>
+        <div style="font-size:12px;">
+          <div>Method: <strong>${paymentText}</strong></div>
+          <div>Status: <strong>${paymentStatus}</strong></div>
+        </div>
+
+        <div class="receipt-note">
+          This receipt is generated by the Worldit billing system for your records.
+          Online payment is not processed directly by this page; settle payment with the seller.
+        </div>
+      `;
+
+      const order = {
+        orderId,
+        dateISO: date.toISOString(),
+        dateStr,
+        name,
+        phone,
+        address,
+        paymentMethod,
+        paymentText,
+        paymentStatus,
+        total,
+        items: itemsArray,
+      };
+      orderHistory.push(order);
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orderHistory));
+
+      receiptWrapper.style.display = "block";
+      closeCheckoutModal();
+      receiptWrapper.scrollIntoView({ behavior: "smooth" });
+    }
+
+    window.checkoutBackdropClick = checkoutBackdropClick;
+    window.generateBill = generateBill;
+
+    function openOrdersModal() {
+      renderOrdersList();
+      ordersBackdrop.style.display = "flex";
+    }
+
+    function closeOrdersModal() {
+      ordersBackdrop.style.display = "none";
+    }
+
+    function ordersBackdropClick(e) {
+      if (e.target === ordersBackdrop) {
+        closeOrdersModal();
+      }
+    }
+
+    function renderOrdersList() {
+      ordersList.innerHTML = "";
+      if (!orderHistory || orderHistory.length === 0) {
+        ordersList.innerHTML = "<div class='info-text'>No orders found on this browser.</div>";
+        return;
+      }
+
+      orderHistory
+        .slice()
+        .reverse()
+        .forEach((order) => {
+          const row = document.createElement("div");
+          row.className = "order-item-row";
+
+          row.innerHTML = `
+            <div class="order-item-main">
+              <div><strong>Order ID:</strong> ${order.orderId}</div>
+              <div><strong>Date:</strong> ${order.dateStr}</div>
+              <div><strong>Name:</strong> ${order.name}</div>
+              <div><strong>Total:</strong> ₹${order.total.toLocaleString("en-IN")}</div>
+              <div class="admin-small"><strong>Payment:</strong> ${order.paymentText} – ${order.paymentStatus}</div>
+            </div>
+            <div class="order-item-actions">
+              <button onclick="showOrderReceiptById('${order.orderId}')">Open</button>
+            </div>
+          `;
+
+          ordersList.appendChild(row);
+        });
+    }
+
+    function showOrderReceiptById(orderId) {
+      const order = orderHistory.find((o) => o.orderId === orderId);
+      if (!order) return;
+
+      let itemsHtml = "";
+      order.items.forEach((item) => {
+        itemsHtml += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.qty}</td>
+            <td>₹${item.price.toLocaleString("en-IN")}</td>
+            <td>₹${item.lineTotal.toLocaleString("en-IN")}</td>
+          </tr>
+        `;
+      });
+
+      receiptCard.innerHTML = `
+        <div class="receipt-header">
+          <div class="receipt-logo">World<span>it</span></div>
+          <div>
+            <div style="font-size:11px;">Order ID: <strong>${order.orderId}</strong></div>
+            <div style="font-size:11px;">Date: ${order.dateStr}</div>
+          </div>
+        </div>
+
+        <div class="receipt-title">Payment Receipt / Invoice</div>
+
+        <div class="receipt-section-title">Customer details</div>
+        <div style="font-size:12px;">
+          <div>Name: <strong>${order.name}</strong></div>
+          <div>Phone: ${order.phone}</div>
+          <div>Address: ${order.address}</div>
+        </div>
+
+        <div class="receipt-section-title">Items</div>
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${itemsHtml}
+          </tbody>
+        </table>
+
+        <div class="receipt-total">
+          Grand Total: ₹${order.total.toLocaleString("en-IN")}
+        </div>
+
+        <div class="receipt-section-title">Payment</div>
+        <div style="font-size:12px;">
+          <div>Method: <strong>${order.paymentText}</strong></div>
+          <div>Status: <strong>${order.paymentStatus}</strong></div>
+        </div>
+
+        <div class="receipt-note">
+          This receipt is generated by the Worldit billing system for your records.
+          Online payment is not processed directly by this page; settle payment with the seller.
+        </div>
+      `;
+
+      receiptWrapper.style.display = "block";
+      closeOrdersModal();
+      receiptWrapper.scrollIntoView({ behavior: "smooth" });
+    }
+
+    window.openOrdersModal = openOrdersModal;
+    window.closeOrdersModal = closeOrdersModal;
+    window.ordersBackdropClick = ordersBackdropClick;
+    window.showOrderReceiptById = showOrderReceiptById;
+
+    // ===== CONTROL PANEL (ADMIN) =====
+    const adminOverlay = document.getElementById("adminOverlay");
+    const adminGlobalSearchInput = document.getElementById("adminGlobalSearchInput");
+    const adminProductCountEl = document.getElementById("adminProductCount");
+    const adminProductsBody = document.getElementById("adminProductsBody");
+    const adminSortSelect = document.getElementById("adminSortSelect");
+    const adminBulkOfferInput = document.getElementById("adminBulkOfferInput");
+    const adminSelectAllBox = document.getElementById("adminSelectAllBox");
+    const adminOfferDropZone = document.getElementById("adminOfferDropZone");
+    const adminOfferList = document.getElementById("adminOfferList");
+    const adminOfferZoneText = document.getElementById("adminOfferZoneText");
+    const adminSearchLogEl = document.getElementById("adminSearchLog");
+    const adminActivityLogEl = document.getElementById("adminActivityLog");
+
+    let adminFilteredProducts = [];
+    let adminSearchLog = [];
+    let adminActivityLog = [];
+
+    function openAdminOverlay() {
+      if (!adminLoggedIn) {
+        const entered = prompt("Enter admin username:");
+        if (!entered || entered.trim().toLowerCase() !== "aarav") {
+          alert("Access denied. Admin username is incorrect.");
+          return;
+        }
+        adminLoggedIn = true;
+        alert("Admin login successful.");
+      }
+
+      adminGlobalSearchInput.value = "";
+      adminFilteredProducts = [...products];
+      applyAdminFilters();
+      renderAdminSearchLog();
+      renderAdminActivityLog();
+
+      adminOverlay.style.display = "block";
+    }
+
+    function closeAdminOverlay() {
+      adminOverlay.style.display = "none";
+    }
+
+    function loadAdminLogs() {
+      try {
+        const s = localStorage.getItem(ADMIN_SEARCH_LOG_KEY);
+        adminSearchLog = s ? JSON.parse(s) : [];
+      } catch {
+        adminSearchLog = [];
+      }
+      try {
+        const a = localStorage.getItem(ADMIN_ACTIVITY_LOG_KEY);
+        adminActivityLog = a ? JSON.parse(a) : [];
+      } catch {
+        adminActivityLog = [];
+      }
+    }
+
+    function saveAdminSearchLog() {
+      localStorage.setItem(ADMIN_SEARCH_LOG_KEY, JSON.stringify(adminSearchLog));
+    }
+
+    function saveAdminActivityLog() {
+      localStorage.setItem(ADMIN_ACTIVITY_LOG_KEY, JSON.stringify(adminActivityLog));
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleString("en-IN");
+    }
+
+    function applyAdminFilters() {
+      const sort = adminSortSelect.value;
+      adminFilteredProducts = [...products];
+
+      if (sort === "latest") {
+        adminFilteredProducts.sort((a, b) => b.createdAt - a.createdAt);
+      } else if (sort === "priceLow") {
+        adminFilteredProducts.sort((a, b) => a.price - b.price);
+      } else if (sort === "priceHigh") {
+        adminFilteredProducts.sort((a, b) => b.price - a.price);
+      }
+
+      renderAdminProductsTable();
+      renderAdminOfferZone();
+    }
+
+    function renderAdminProductsTable() {
+      adminProductsBody.innerHTML = "";
+      adminProductCountEl.textContent = products.length;
+      adminSelectAllBox.checked = false;
+
+      adminFilteredProducts.forEach((p) => {
+        const tr = document.createElement("tr");
+        tr.draggable = true;
+        tr.ondragstart = (e) => onAdminProductDragStart(e, p.id);
+
+        tr.innerHTML = `
+          <td>
+            <input type="checkbox" class="admin-row-select" data-id="${p.id}" />
+          </td>
+          <td>${p.id}</td>
+          <td>${p.name}</td>
+          <td>${p.category}</td>
+          <td>
+            <input type="number" min="0" value="${p.price}" data-field="price" data-id="${p.id}" />
+          </td>
+          <td>
+            <input type="number" min="0" max="90" value="${p.discount}" data-field="discount" data-id="${p.id}" />
+          </td>
+          <td>₹${finalPrice(p)}</td>
+          <td>
+            <input type="number" step="0.1" min="0" max="5" value="${p.rating}" data-field="rating" data-id="${p.id}" />
+          </td>
+          <td>
+            <input type="number" min="0" value="${p.reviews}" data-field="reviews" data-id="${p.id}" />
+          </td>
+          <td>
+            <input type="text" placeholder="img url" value="${p.image || ""}" data-field="image" data-id="${p.id}" />
+          </td>
+          <td>
+            <button class="btn-small" onclick="adminSaveRow(${p.id})">
+              Save
+            </button>
+            ${p.onOffer ? '<div class="offer-badge">On offer</div>' : ""}
+          </td>
+        `;
+        adminProductsBody.appendChild(tr);
+      });
+    }
+
+    function adminToggleSelectAll(box) {
+      document.querySelectorAll(".admin-row-select").forEach((chk) => {
+        chk.checked = box.checked;
+      });
+    }
+
+    function applyAdminOfferToSelected() {
+      const offerValue = Number(adminBulkOfferInput.value) || 0;
+      const selected = Array.from(document.querySelectorAll(".admin-row-select"))
+        .filter((chk) => chk.checked)
+        .map((chk) => Number(chk.dataset.id));
+
+      if (selected.length === 0) {
+        alert("Select at least one product to apply offer.");
+        return;
+      }
+
+      selected.forEach((id) => {
+        const p = products.find((x) => x.id === id);
+        if (!p) return;
+        p.discount = offerValue;
+        p.onOffer = offerValue > 0;
+        adminLogActivity(`Applied ${offerValue}% offer to product ID ${p.id} (${p.name})`);
+      });
+
+      saveProducts();
+      applyAdminFilters();
+      applyShopFilters();
+      renderCart();
+    }
+
+    function adminSaveRow(id) {
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+
+      const fields = ["price", "discount", "rating", "reviews", "image"];
+      fields.forEach((field) => {
+        const input = document.querySelector(`input[data-field="${field}"][data-id="${id}"]`);
+        if (!input) return;
+        let val = input.value;
+        if (field === "price" || field === "discount" || field === "reviews") {
+          val = Number(val) || 0;
+        } else if (field === "rating") {
+          val = Number(val) || 0;
+        }
+        p[field] = val;
+      });
+
+      p.onOffer = (Number(p.discount) || 0) > 0;
+
+      adminLogActivity(`Saved changes for product ID ${p.id} (${p.name})`);
+      saveProducts();
+      applyAdminFilters();
+      applyShopFilters();
+      renderCart();
+    }
+
+    window.adminSaveRow = adminSaveRow;
+    window.adminToggleSelectAll = adminToggleSelectAll;
+    window.applyAdminOfferToSelected = applyAdminOfferToSelected;
+
+    function onAdminProductDragStart(e, id) {
+      e.dataTransfer.setData("text/plain", String(id));
+    }
+
+    function onAdminOfferDragOver(e) {
+      e.preventDefault();
+      adminOfferDropZone.classList.add("hover");
+    }
+
+    function onAdminOfferDragLeave() {
+      adminOfferDropZone.classList.remove("hover");
+    }
+
+    function onAdminOfferDrop(e) {
+      e.preventDefault();
+      adminOfferDropZone.classList.remove("hover");
+      const idStr = e.dataTransfer.getData("text/plain");
+      const id = Number(idStr);
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+      if (!p.onOffer) {
+        if (!p.discount || p.discount === 0) {
+          p.discount = 10;
+        }
+        p.onOffer = true;
+        saveProducts();
+        adminLogActivity(`Dragged product ID ${p.id} (${p.name}) into Offer Zone.`);
+        applyAdminFilters();
+        applyShopFilters();
+        renderCart();
+      }
+    }
+
+    function renderAdminOfferZone() {
+      const offerItems = products.filter((p) => p.onOffer);
+      adminOfferList.innerHTML = "";
+
+      if (offerItems.length === 0) {
+        adminOfferZoneText.textContent = "Drop products here to mark them as offer items.";
+        return;
+      } else {
+        adminOfferZoneText.textContent = "Products currently on offer:";
+      }
+
+      offerItems.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "offer-item";
+        div.innerHTML = `
+          <strong>ID ${p.id}</strong> – ${p.name}<br/>
+          <span>Price: ₹${p.price} | Discount: ${p.discount}% | Final: ₹${finalPrice(
+          p
+        )}</span>
+        `;
+        adminOfferList.appendChild(div);
+      });
+    }
+
+    window.onAdminOfferDragOver = onAdminOfferDragOver;
+    window.onAdminOfferDragLeave = onAdminOfferDragLeave;
+    window.onAdminOfferDrop = onAdminOfferDrop;
+    window.onAdminProductDragStart = onAdminProductDragStart;
+
+    function onAdminGlobalSearch() {
+      const term = adminGlobalSearchInput.value.trim();
+      if (!term) {
+        adminFilteredProducts = [...products];
+        applyAdminFilters();
+        return;
+      }
+
+      adminLogSearch(term);
+
+      adminFilteredProducts = products.filter((p) => {
+        const lower = term.toLowerCase();
+        return p.name.toLowerCase().includes(lower) || String(p.id) === term;
+      });
+
+      applyAdminFilters();
+    }
+
+    function adminLogSearch(term) {
+      const item = {
+        term,
+        time: Date.now(),
+      };
+      adminSearchLog.unshift(item);
+      if (adminSearchLog.length > 50) adminSearchLog.pop();
+      saveAdminSearchLog();
+      renderAdminSearchLog();
+    }
+
+    function adminLogActivity(text) {
+      const item = {
+        text,
+        time: Date.now(),
+      };
+      adminActivityLog.unshift(item);
+      if (adminActivityLog.length > 80) adminActivityLog.pop();
+      saveAdminActivityLog();
+      renderAdminActivityLog();
+    }
+
+    function renderAdminSearchLog() {
+      adminSearchLogEl.innerHTML = "";
+      if (adminSearchLog.length === 0) {
+        adminSearchLogEl.innerHTML = "<div class='log-item'>No searches yet.</div>";
+        return;
+      }
+      adminSearchLog.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "log-item";
+        div.innerHTML = `
+          <div>"${item.term}"</div>
+          <div class="log-time">${formatTime(item.time)}</div>
+        `;
+        adminSearchLogEl.appendChild(div);
+      });
+    }
+
+    function renderAdminActivityLog() {
+      adminActivityLogEl.innerHTML = "";
+      if (adminActivityLog.length === 0) {
+        adminActivityLogEl.innerHTML = "<div class='log-item'>No edits yet.</div>";
+        return;
+      }
+      adminActivityLog.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "log-item";
+        div.innerHTML = `
+          <div>${item.text}</div>
+          <div class="log-time">${formatTime(item.time)}</div>
+        `;
+        adminActivityLogEl.appendChild(div);
+      });
+    }
+
+    window.onAdminGlobalSearch = onAdminGlobalSearch;
+    window.openAdminOverlay = openAdminOverlay;
+    window.closeAdminOverlay = closeAdminOverlay;
+
+    // ===== INIT =====
+    function init() {
+      loadProducts();
+      renderShopProducts(products);
+      renderCart();
+
+      const savedUser = localStorage.getItem(USER_STORAGE_KEY);
+      if (savedUser) {
+        try {
+          loggedInUser = JSON.parse(savedUser);
+        } catch {
+          loggedInUser = null;
+        }
+      }
+      updateSigninUi();
+
+      const savedOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
+      if (savedOrders) {
+        try {
+          orderHistory = JSON.parse(savedOrders);
+        } catch {
+          orderHistory = [];
+        }
+      }
+
+      loadAdminLogs();
+      applyShopFilters();
+    }
+
+    init();
+  </script>
+</body>
+</html>
+
